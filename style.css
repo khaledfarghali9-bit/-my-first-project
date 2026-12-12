@@ -1,0 +1,127 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  background: #f3f7f2;
+  color: #17251b;
+}
+
+.container {
+  width: min(980px, calc(100% - 32px));
+  margin: 32px auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  color: #14532d;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+}
+
+header p { color: #4b5d50; }
+
+.presets {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 20px;
+  background: #15803d;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover { background: #166534; }
+
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+fieldset, .results {
+  background: white;
+  border: 1px solid #dbe7dc;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgb(20 83 45 / 8%);
+}
+
+legend, .results h2 {
+  font-weight: 800;
+  color: #14532d;
+}
+
+label {
+  display: block;
+  margin: 14px 0;
+  font-weight: 600;
+}
+
+input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 12px;
+  border: 1px solid #b9cdbd;
+  border-radius: 10px;
+  font: inherit;
+  background: #fbfefb;
+}
+
+input:focus {
+  outline: 3px solid #bbf7d0;
+  border-color: #15803d;
+}
+
+.results { margin-top: 20px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+article {
+  background: #f3f7f2;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+article span {
+  display: block;
+  color: #526657;
+  margin-bottom: 8px;
+}
+
+article strong { font-size: 1.25rem; }
+
+article.highlight {
+  background: #dcfce7;
+  border: 1px solid #86efac;
+}
+
+.negative { color: #b91c1c; }
+
+.warning {
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  border-radius: 12px;
+  padding: 12px;
+  font-weight: 700;
+}
+
+.note { color: #526657; line-height: 1.8; }

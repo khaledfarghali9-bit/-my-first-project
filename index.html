@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاسبة جدوى تربية المواشي</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>🐄 حاسبة جدوى تربية المواشي</h1>
+      <p>احسب تكلفة دورة التسمين والربح المتوقع وسعر التعادل قبل ما تشتري.</p>
+    </header>
+
+    <section class="presets" aria-label="نماذج جاهزة">
+      <button type="button" id="preset-calf">نموذج عجل واحد</button>
+      <button type="button" id="preset-sheep">نموذج 8 خراف</button>
+    </section>
+
+    <form id="calculator">
+      <fieldset>
+        <legend>رأس المال والحيوانات</legend>
+        <label>رأس المال المتاح (جنيه)
+          <input type="number" id="capital" min="0" step="any" value="100000" required>
+        </label>
+        <label>عدد الرؤوس
+          <input type="number" id="count" min="1" step="1" value="1" required>
+        </label>
+        <label>وزن الشراء للرأس (كجم)
+          <input type="number" id="buyWeight" min="0" step="any" value="240" required>
+        </label>
+        <label>سعر شراء الكيلو القائم (جنيه)
+          <input type="number" id="buyPrice" min="0" step="any" value="210" required>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>مدة الدورة والعلف</legend>
+        <label>مدة الدورة (يوم)
+          <input type="number" id="days" min="1" step="1" value="180" required>
+        </label>
+        <label>متوسط الزيادة اليومية (كجم)
+          <input type="number" id="dailyGain" min="0" step="any" value="1.15" required>
+        </label>
+        <label>العلف المركز للرأس يوميًا (كجم)
+          <input type="number" id="concentrateKg" min="0" step="any" value="6.5" required>
+        </label>
+        <label>سعر كيلو العلف المركز (جنيه)
+          <input type="number" id="concentratePrice" min="0" step="any" value="17.5" required>
+        </label>
+        <label>المواد الخشنة للرأس يوميًا (كجم)
+          <input type="number" id="roughageKg" min="0" step="any" value="4" required>
+        </label>
+        <label>سعر كيلو المواد الخشنة (جنيه)
+          <input type="number" id="roughagePrice" min="0" step="any" value="3" required>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>مصروفات أخرى والبيع</legend>
+        <label>بيطري وتحصينات للرأس (جنيه)
+          <input type="number" id="vetCost" min="0" step="any" value="3000" required>
+        </label>
+        <label>نقل ومصروفات أخرى للرأس (جنيه)
+          <input type="number" id="otherCost" min="0" step="any" value="2000" required>
+        </label>
+        <label>سعر بيع الكيلو القائم (جنيه)
+          <input type="number" id="salePrice" min="0" step="any" value="197.5" required>
+        </label>
+      </fieldset>
+    </form>
+
+    <section class="results" aria-live="polite">
+      <h2>النتيجة</h2>
+      <div class="grid">
+        <article><span>وزن البيع للرأس</span><strong id="finalWeight">-</strong></article>
+        <article><span>إجمالي تكلفة الدورة</span><strong id="totalCost">-</strong></article>
+        <article><span>إيراد البيع المتوقع</span><strong id="revenue">-</strong></article>
+        <article class="highlight"><span>صافي الربح المتوقع</span><strong id="profit">-</strong></article>
+        <article><span>الربح للرأس</span><strong id="profitPerHead">-</strong></article>
+        <article><span>العائد على تكلفة الدورة</span><strong id="roi">-</strong></article>
+        <article><span>سعر التعادل للكيلو</span><strong id="breakEven">-</strong></article>
+        <article><span>المتبقي من رأس المال</span><strong id="remaining">-</strong></article>
+      </div>
+      <p id="warning" class="warning" hidden></p>
+      <p class="note">النتيجة تقديرية ولا تشمل إيجار الحظيرة أو أجرة العمالة أو الضرائب، إلا إذا أضفتها ضمن المصروفات الأخرى. اتأكد من الأسعار والوزن والفحص البيطري قبل الشراء.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
