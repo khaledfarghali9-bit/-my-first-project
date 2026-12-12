@@ -9,8 +9,18 @@ const sampleProducts = [
 let products = loadProducts();
 
 const money = new Intl.NumberFormat("ar-EG", {
-  style: "currency", currency: "EGP", maximumFractionDigits: 2
+  style: "currency", currency: "EGP",
+  minimumFractionDigits: 2, maximumFractionDigits: 2
 });
+
+// كل الحسابات المالية بتتعمل بالقرش كعدد صحيح، عشان مفيش أخطاء كسور عشرية.
+function toPiasters(amount) {
+  return Math.round((Number(amount) || 0) * 100);
+}
+
+function formatPiasters(piasters) {
+  return money.format(piasters / 100);
+}
 const number = new Intl.NumberFormat("ar-EG");
 
 function loadProducts() {
@@ -68,11 +78,11 @@ function render() {
   document.getElementById("stat-units").textContent = number.format(
     products.reduce((sum, product) => sum + product.quantity, 0)
   );
-  document.getElementById("stat-cost").textContent = money.format(
-    products.reduce((sum, product) => sum + product.quantity * product.costPrice, 0)
+  document.getElementById("stat-cost").textContent = formatPiasters(
+    products.reduce((sum, product) => sum + product.quantity * toPiasters(product.costPrice), 0)
   );
-  document.getElementById("stat-sale").textContent = money.format(
-    products.reduce((sum, product) => sum + product.quantity * product.salePrice, 0)
+  document.getElementById("stat-sale").textContent = formatPiasters(
+    products.reduce((sum, product) => sum + product.quantity * toPiasters(product.salePrice), 0)
   );
   document.getElementById("stat-low").textContent = number.format(
     products.filter((product) => product.quantity <= product.minQuantity).length
@@ -88,9 +98,9 @@ function render() {
         <td><strong>${escapeHtml(product.name)}</strong></td>
         <td>${escapeHtml(product.category)}</td>
         <td>${number.format(product.quantity)}</td>
-        <td>${money.format(product.costPrice)}</td>
-        <td>${money.format(product.salePrice)}</td>
-        <td>${money.format(product.salePrice - product.costPrice)}</td>
+        <td>${formatPiasters(toPiasters(product.costPrice))}</td>
+        <td>${formatPiasters(toPiasters(product.salePrice))}</td>
+        <td>${formatPiasters(toPiasters(product.salePrice) - toPiasters(product.costPrice))}</td>
         <td>${product.expiry ? escapeHtml(product.expiry) : "—"}</td>
         <td><span class="badge ${status.className}">${status.label}</span></td>
         <td>
@@ -127,8 +137,8 @@ document.getElementById("product-form").addEventListener("submit", (event) => {
     category: document.getElementById("category").value,
     quantity: Math.max(0, Math.floor(Number(document.getElementById("quantity").value) || 0)),
     minQuantity: Math.max(0, Math.floor(Number(document.getElementById("minQuantity").value) || 0)),
-    costPrice: Math.max(0, Number(document.getElementById("costPrice").value) || 0),
-    salePrice: Math.max(0, Number(document.getElementById("salePrice").value) || 0),
+    costPrice: toPiasters(Math.max(0, Number(document.getElementById("costPrice").value) || 0)) / 100,
+    salePrice: toPiasters(Math.max(0, Number(document.getElementById("salePrice").value) || 0)) / 100,
     expiry: document.getElementById("expiry").value
   };
 
