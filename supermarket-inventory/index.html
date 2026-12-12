@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إدارة مخزون سوبر ماركت</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>🛒 إدارة مخزون سوبر ماركت</h1>
+      <p>تابع المنتجات والكميات وقيمة المخزون، وخد تنبيه قبل ما الصنف يخلص.</p>
+    </header>
+
+    <section class="stats" aria-label="ملخص المخزون">
+      <article><span>عدد المنتجات</span><strong id="stat-products">0</strong></article>
+      <article><span>إجمالي القطع</span><strong id="stat-units">0</strong></article>
+      <article><span>قيمة المخزون بسعر الشراء</span><strong id="stat-cost">0 جنيه</strong></article>
+      <article><span>قيمة المخزون بسعر البيع</span><strong id="stat-sale">0 جنيه</strong></article>
+      <article class="alert"><span>منتجات قربت تخلص</span><strong id="stat-low">0</strong></article>
+    </section>
+
+    <section class="panel">
+      <h2 id="form-title">إضافة منتج</h2>
+      <form id="product-form">
+        <input type="hidden" id="product-id">
+        <label>اسم المنتج
+          <input id="name" required placeholder="مثال: سكر 1 كجم">
+        </label>
+        <label>التصنيف
+          <select id="category">
+            <option>مواد غذائية</option>
+            <option>مشروبات</option>
+            <option>ألبان وأجبان</option>
+            <option>مجمدات</option>
+            <option>سناكس وحلويات</option>
+            <option>منظفات وعناية</option>
+            <option>أخرى</option>
+          </select>
+        </label>
+        <label>الكمية
+          <input id="quantity" type="number" min="0" step="1" value="0" required>
+        </label>
+        <label>حد التنبيه
+          <input id="minQuantity" type="number" min="0" step="1" value="5" required>
+        </label>
+        <label>سعر الشراء (جنيه)
+          <input id="costPrice" type="number" min="0" step="any" value="0" required>
+        </label>
+        <label>سعر البيع (جنيه)
+          <input id="salePrice" type="number" min="0" step="any" value="0" required>
+        </label>
+        <label>تاريخ الانتهاء
+          <input id="expiry" type="date">
+        </label>
+        <div class="actions">
+          <button type="submit" id="save-button">إضافة المنتج</button>
+          <button type="button" id="cancel-edit" class="secondary" hidden>إلغاء التعديل</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <h2>المنتجات</h2>
+        <input id="search" type="search" placeholder="ابحث باسم المنتج أو التصنيف">
+        <select id="filter">
+          <option value="all">كل المنتجات</option>
+          <option value="low">قربت تخلص</option>
+          <option value="out">خلصت</option>
+          <option value="expiring">قربت تنتهي</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>المنتج</th><th>التصنيف</th><th>الكمية</th>
+              <th>سعر الشراء</th><th>سعر البيع</th><th>الربح للقطعة</th>
+              <th>تاريخ الانتهاء</th><th>الحالة</th><th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="products-body"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="empty" hidden>مفيش منتجات مطابقة. ضيف أول منتج من النموذج اللي فوق.</p>
+    </section>
+
+    <p class="note">البيانات بتتحفظ في متصفح الجهاز الحالي باستخدام localStorage، ومش بتتبعت لأي خادم.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
